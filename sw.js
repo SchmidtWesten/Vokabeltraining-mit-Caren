@@ -1,10 +1,10 @@
-/* Vokabeltraining mit Caren – Offline-Update 4.29
+/* Vokabeltraining mit Caren – Offline-Update 4.31
    Auslieferung: im gleichen GitHub-Pages-Verzeichnis wie die bestehende index.html.
    Daten in localStorage werden weder gelesen noch gelöscht.
    Nur der Startpfad dieses Trainers wird abgefangen; andere Apps/Seiten bleiben unberührt.
 */
 'use strict';
-const CAREN_VERSION = '4.29';
+const CAREN_VERSION = '4.31';
 const CACHE_PREFIX = 'caren-vokabeltrainer-offline-';
 const CACHE_NAME = CACHE_PREFIX + CAREN_VERSION;
 const BASE = self.registration.scope;
@@ -23,8 +23,8 @@ self.addEventListener('install', event => {
     const response = await fetch(new Request(INDEX, {cache: 'reload'}));
     if (!response.ok) throw new Error('index.html konnte nicht geladen werden');
     const body = await response.clone().text();
-    if (!body.includes('name="caren-build" content="4.29"')) {
-      throw new Error('Die veröffentlichte index.html ist noch nicht Version 4.29');
+    if (!body.includes('name="caren-build" content="4.31"')) {
+      throw new Error('Die veröffentlichte index.html ist noch nicht Version 4.31');
     }
     await cache.put(INDEX, response);
     // Die bestehenden PWA-Ressourcen bei vorhandenen Dateien ebenfalls offline speichern.
